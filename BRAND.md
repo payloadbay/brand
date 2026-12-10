@@ -222,10 +222,15 @@ Avoid unsupported claims such as:
 - Zero configuration
 - Enterprise-grade at any scale
 
-Keep nautical language within the identity and marketing metaphor. Use clear
-technical resource names in product copy and documentation: Installation,
-Workspace, Environment, Source, Route, Target, Runner, Event, Receipt,
-Delivery, Attempt, and Incident.
+Keep nautical language within the identity and marketing metaphor. Nautical
+names are reserved for the product and for components that are installed and run
+separately: currently Payload Bay and **Crane**, the agent that pulls accepted
+events out of Payload Bay and delivers them to a private receiver, like a crane on
+the dock lifting cargo off a ship. Resources, concepts and actions inside the
+product always use clear technical names in product copy and documentation:
+Installation, Workspace, Environment, Source, Route, Target, Event, Receipt,
+Delivery, Attempt, and Incident. A Crane target is a target type, not a metaphor,
+and events are processed and delivered, never "unloaded".
 
 ## Usage rules
 
