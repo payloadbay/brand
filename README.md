@@ -23,6 +23,8 @@
   <a href="dist"><strong>Files</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/payloadbay/payloadbay"><strong>Payload Bay</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://donate.payloadbay.dev"><strong>Donate</strong></a>
 </p>
 
 # Payload Bay brand
