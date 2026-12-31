@@ -1,90 +1,107 @@
+<p align="center">
+  <a href="https://payloadbay.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/payloadbay/brand/master/dist/logo/payloadbay-logo-dark-transparent.svg">
+      <img src="https://raw.githubusercontent.com/payloadbay/brand/master/dist/logo/payloadbay-logo-transparent.svg" alt="Payload Bay" width="420">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong>Logos, colors and the brand guide for Payload Bay</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/payloadbay/brand/actions/workflows/brand-assets.yml"><img src="https://img.shields.io/github/actions/workflow/status/payloadbay/brand/brand-assets.yml?branch=master&style=flat-square&label=assets&labelColor=09182B" alt="Brand asset checks on master"></a>
+</p>
+
+<p align="center">
+  <a href="https://payloadbay.dev"><strong>Website</strong></a>
+  &nbsp;·&nbsp;
+  <a href="BRAND.md"><strong>Brand guide</strong></a>
+  &nbsp;·&nbsp;
+  <a href="dist"><strong>Files</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/payloadbay/payloadbay"><strong>Payload Bay</strong></a>
+</p>
+
 # Payload Bay brand
 
-Official product references and brand assets for [Payload Bay](https://payloadbay.dev).
-
 > A safe landing place for every event.
-
+>
 > Receive instantly. Deliver reliably.
 
-## Brand guidelines
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="dist/logo/payloadbay-logo-light-rounded.svg" alt="Payload Bay logo on white" width="360"></td>
+    <td width="50%" align="center"><img src="dist/logo/payloadbay-logo-dark-rounded.svg" alt="Payload Bay logo on navy" width="360"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="dist/icon/payloadbay-icon-light-rounded.svg" alt="Payload Bay icon on white" width="96"></td>
+    <td align="center"><img src="dist/icon/payloadbay-icon-dark-rounded.svg" alt="Payload Bay icon on navy" width="96"></td>
+  </tr>
+</table>
 
-[`BRAND.md`](BRAND.md) is the canonical reference for the name and mark,
-approved claims, logo and mark selection, surface variants, colors, typography,
-clear space, minimum sizes, misuse, and brand voice.
+## Use the logo
 
-## Brand assets
+Read [`BRAND.md`](BRAND.md) first. It covers the name, approved claims, which logo to use where, colors, typography, clear space, minimum sizes, misuse and the brand voice.
 
-Payload Bay currently provides two canonical SVG sources and a canonical
-identity-palette definition:
+Then take a finished file from [`dist`](dist):
 
-- [`payloadbay-logo.svg`](src/assets/payloadbay-logo.svg) is the complete logo: the mark together with the Payload Bay wordmark.
-- [`payloadbay-mark.svg`](src/assets/payloadbay-mark.svg) is the standalone visual mark without text.
-- [`brand-palette.json`](src/assets/brand-palette.json) defines the logo navy, accent blue, and white identity colors used by generated assets and palette swatches.
+| Folder                         | Contents                                                    | PNG sizes                     |
+| ------------------------------ | ----------------------------------------------------------- | ----------------------------- |
+| [`dist/logo`](dist/logo)       | The complete logo: the mark with the Payload Bay wordmark   | 512, 1024 and 2048 px wide    |
+| [`dist/mark`](dist/mark)       | The mark alone, on a transparent canvas                     | 64, 128, 256, 512 and 1024 px |
+| [`dist/icon`](dist/icon)       | The mark as an application icon                             | 64, 128, 256, 512 and 1024 px |
+| [`dist/favicon`](dist/favicon) | `favicon.ico`, an SVG, and PNGs from the light rounded icon | 16, 32 and 48 px              |
+| [`dist/palette`](dist/palette) | SVG swatches of the brand colors                            |                               |
 
-Edit only the canonical SVG files and palette definition in [`src/assets`](src/assets). Files in [`dist`](dist) are generated distributions and must not be edited manually.
+Everything is available as SVG too. Logos and icons come in these variants:
 
-Regenerate and validate the distributed SVG, PNG, favicon, and palette files after changing a canonical source:
+| Variant                 | Background  | Shape             | Artwork        |
+| ----------------------- | ----------- | ----------------- | -------------- |
+| Original                | Transparent | Original canvas   | Navy and blue  |
+| Transparent             | Transparent | No added padding  | Navy and blue  |
+| Dark transparent        | Transparent | No added padding  | White and blue |
+| Transparent padded      | Transparent | 12.5% padding     | Navy and blue  |
+| Dark transparent padded | Transparent | 12.5% padding     | White and blue |
+| Light panel or square   | White       | Square corners    | Navy and blue  |
+| Light rounded           | White       | 22% corner radius | Navy and blue  |
+| Dark panel or square    | Navy        | Square corners    | White and blue |
+| Dark rounded            | Navy        | 22% corner radius | White and blue |
 
-```bash
+Use a panel, square or rounded variant when you don't know the background. The transparent ones need enough contrast around them.
+
+## Change the assets
+
+Files in `dist` are generated, so never edit them by hand. Edit the sources in [`src/assets`](src/assets) instead:
+
+- [`payloadbay-logo.svg`](src/assets/payloadbay-logo.svg): the complete logo
+- [`payloadbay-mark.svg`](src/assets/payloadbay-mark.svg): the mark without text
+- [`brand-palette.json`](src/assets/brand-palette.json): logo navy, accent blue and white
+
+Then generate and check the files again:
+
+```sh
 bun install
 bun run assets:generate
 bun run assets:check
 ```
 
-The generated distribution includes logo PNGs at 512, 1024, and 2048 pixels wide; reusable logo surface variants; square mark PNGs at 64, 128, 256, 512, and 1024 pixels; application-icon variants; 16, 32, and 48 pixel favicon PNGs; a multi-resolution `favicon.ico`; sanitized SVG copies; and local SVG color swatches.
+## Product and design references
 
-### Logo surface variants
+- [`PRODUCT.md`](PRODUCT.md): what the product is for, who uses it and its personality
+- [`DESIGN.md`](DESIGN.md): colors, typography, spacing, shapes, elevation and UI guidance
+- [`theme.css`](theme.css): the stylesheet for applications, exported from the [Payload Bay HeroUI design system](https://heroui.pro/ds/8f0da332-3e6b-432a-be89-469be673b68b)
 
-The complete logo remains available unchanged on a transparent canvas in [`dist/logo`](dist/logo). Eight additional variants are generated from the same canonical logo for documentation headers, repository profiles, websites, and other surfaces with known or unknown backgrounds:
+`PRODUCT.md` and `DESIGN.md` are exports from the theme builder and keep its structure, including the SVG data in `PRODUCT.md`. A newer export differs from them, so don't replace them without a review.
 
-| Variant | Background | Shape | Primary artwork |
-| --- | --- | --- | --- |
-| Original logo | Transparent | Original canvas | Navy and blue |
-| Transparent | Transparent | Source canvas without added padding | Navy and blue |
-| Dark transparent | Transparent | Source canvas without added padding | White and blue |
-| Transparent padded | Transparent | Original aspect ratio with 12.5% padding | Navy and blue |
-| Dark transparent padded | Transparent | Original aspect ratio with 12.5% padding | White and blue |
-| Light panel | White | Rectangular panel | Navy and blue |
-| Light rounded | White | 22% corner radius | Navy and blue |
-| Dark panel | Navy | Rectangular panel | White and blue |
-| Dark rounded | Navy | 22% corner radius | White and blue |
-
-Each logo variant is available as SVG and as PNGs at 512, 1024, and 2048 pixels wide. The panel variants provide a predictable contrast surface. The transparent padded variant is suitable when the surrounding surface already provides sufficient contrast.
-
-### Application icon variants
-
-The standalone mark remains available unchanged on a transparent canvas in [`dist/mark`](dist/mark). Additional application-ready variants are generated from that same canonical mark in [`dist/icon`](dist/icon):
-
-| Variant | Background | Shape | Primary artwork |
-| --- | --- | --- | --- |
-| Original mark | Transparent | Original canvas | Navy and blue |
-| Transparent | Transparent | Source canvas without added padding | Navy and blue |
-| Dark transparent | Transparent | Source canvas without added padding | White and blue |
-| Transparent padded | Transparent | Square canvas with 12.5% padding | Navy and blue |
-| Dark transparent padded | Transparent | Square canvas with 12.5% padding | White and blue |
-| Light square | White | Square | Navy and blue |
-| Light rounded | White | 22% corner radius | Navy and blue |
-| Dark square | Navy | Square | White and blue |
-| Dark rounded | Navy | 22% corner radius | White and blue |
-
-Each generated icon variant is available as SVG and as 64, 128, 256, 512, and 1024 pixel PNGs. The favicon package uses the light rounded variant so it remains legible and intentional on browser surfaces that do not provide a predictable background.
-
-## Product references
-
-- [`PRODUCT.md`](PRODUCT.md) describes the product purpose, audience, brand personality, and product context exported by the theme builder.
-- [`DESIGN.md`](DESIGN.md) is the theme builder's design reference for colors, typography, spacing, shapes, elevation, and UI guidance.
-
-These reference exports intentionally retain their original structure, including the embedded SVG data in `PRODUCT.md`.
-
-- [`theme.css`](theme.css) is the canonical runtime CSS export from the saved [Payload Bay HeroUI design system](https://heroui.pro/ds/8f0da332-3e6b-432a-be89-469be673b68b). Import it after Tailwind, HeroUI base and HeroUI Pro styles. Activate `data-theme="light"` or `data-theme="dark"`; load Inter locally in the consuming application.
-- Application copies must retain provenance and match this canonical file. The HeroUI export contains customized variables; base component tokens come from the installed HeroUI styles.
-
-The 2026-10-13 CSS export adds the missing runtime stylesheet. Existing Markdown references were preserved; a regenerated Markdown export differs and is not silently substituted.
+Import `theme.css` after the Tailwind, HeroUI base and HeroUI Pro styles, and set `data-theme="light"` or `data-theme="dark"`. Load Inter in your application. The file holds the customized variables only; the base tokens come from the installed HeroUI styles. A copy in an application must name its source and match this file.
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing the brand sources. General Payload Bay contribution rules also apply.
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you change the brand sources. The general [contribution guidelines](https://github.com/payloadbay/.github/blob/master/CONTRIBUTING.md) apply as well.
 
-## Licensing and trademarks
+## License and trademarks
 
-Licensing and trademark terms for the Payload Bay name and visual identity have not yet been published. Do not assume that a software license grants permission to use the Payload Bay name, logo, or mark.
+Terms for the Payload Bay name and visual identity have not been published yet. A software license does not give permission to use the name, logo or mark.
